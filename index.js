@@ -94,3 +94,67 @@ function jogo(){
         "\nTotal de horas semanais" + horassemana
     )
 }
+
+function restaurante(){
+    let nome = prompt("Digite o nome do restaurante ")
+    let conta = parseFloat(prompt("Digite o valor da conta"))
+    let pessoas = parseInt(prompt("Digite o numero de pessoas na mesa"))
+    let taxa = confirm("Será incluso taxa de serviço")
+    if(taxa===true){
+        conta = conta * 1.10
+    }
+    let vp = conta/pessoas
+
+    alert("Restaurante: " + nome +
+        "\nValor da conta: " + conta +
+        "\nNumero de pessoas: " + pessoas +
+        "\nTaxa: " + taxa + 
+        "\nValor por pessoa: " + vp
+    )
+}
+
+function salario(){
+    let nome = prompt("Digite o nome do funcionario")
+    let salariobase = parseFloat(prompt("Digite o valor do sálario base"))
+    let horas = parseFloat(prompt("Digite o valor de horas extras no mês"))
+    let desconto = parseFloat(prompt("Digite o valor dp desconto"))
+    let salario = salariobase + horas - desconto
+    let imposto = ("")
+    if(salario > 2999){
+        imposto = "Alto"
+    }
+    else{
+        imposto = "Padrão"
+    }
+
+    alert("Funcionario: " + nome +
+        "\nSalario base: " + salariobase +
+        "\nValor das horas extras: " + horas +
+        "\nValor dos descontos: " + desconto +
+        "\nImposto: " + imposto +
+        "\nSalario: " + salario
+    )
+}
+
+function banco(){
+    let nome = prompt("Digite o nome do cliente")
+    let saldo = parseFloat(prompt("Digite o saldo da conta"))
+    let deposito = parseFloat(prompt("Digite o valor do deposito"))
+    saldo = saldo + deposito
+    let saque = parseFloat(prompt("Digite o valor do saque"))
+    let possivel = ""
+    if(saque < saldo){
+        saldo = saldo - saque
+        possivel = "concluido"
+    }
+    else{
+        possivel = "Não foi possivel concluir o saque"
+    }
+
+    alert("Nome: " + nome +
+        "\nDeposito: " + deposito +
+        "\nSaque: " + saque +
+        "\nFoi possivel fazer o saque: " + possivel + 
+        "\nSaldo: " + saldo
+    )
+}
